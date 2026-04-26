@@ -22,7 +22,7 @@ python -m pip install torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index
 
 # Step 2: Install dependencies
 echo "📦 Installing requirements from requirements.txt..."
-pip install -r requirements.txt
+pip install -r requirements.txt  --no-build-isolation #######edited here 
 
 # Step 3: Install Boost and Eigen via Conda
 echo "📦 Installing Boost and Eigen via Conda..."
@@ -35,17 +35,17 @@ mkdir -p tmp/extensions
 
 # DiffOctreeRaster
 echo "🛠️ Installing diffoctreerast..."
-git clone --recurse-submodules https://github.com/JeffreyXiang/diffoctreerast.git tmp/extensions/diffoctreerast
-pip install tmp/extensions/diffoctreerast
+#git clone --recurse-submodules https://github.com/JeffreyXiang/diffoctreerast.git tmp/extensions/diffoctreerast
+pip install tmp/extensions/diffoctreerast --no-build-isolation #######edited here 
 
 # Mip-Splatting
 echo "🛠️ Installing mip-splatting and diff-gaussian-rasterization..."
 git clone https://github.com/autonomousvision/mip-splatting.git tmp/extensions/mip-splatting
-pip install tmp/extensions/mip-splatting/submodules/diff-gaussian-rasterization/
+pip install tmp/extensions/mip-splatting/submodules/diff-gaussian-rasterization/ --no-build-isolation #######edited here 
 
 # PyTorch3D
 echo "🛠️ Installing PyTorch3D..."
-pip install git+https://github.com/facebookresearch/pytorch3d.git
+pip install git+https://github.com/facebookresearch/pytorch3d.git --no-build-isolation #######edited here 
 
 # Step 5: Build F-Pose
 echo "🛠️ Building F-Pose..."
@@ -90,6 +90,6 @@ cd ..
 
 # Step 7: Download pretrained weights
 echo "📦 Downloading pretrained weights..."
-python oneposeviagen/scripts/download_weights.py
+python oneposeviagen/scripts/download_weights.py #######edited here, delete the oneposeviagen at the front. wrong path
 
 echo "🎉 Setup completed successfully!"

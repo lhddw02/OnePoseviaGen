@@ -32,9 +32,40 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 import atexit
 import uuid
+
+#### modified import
+
+import sys
+from pathlib import Path
+
+root = Path(__file__).parent.resolve()
+
+# For SpaTrackerV2 (this is the one failing in your traceback)
+sys.path.insert(0, str(root / "oneposeviagen" / "SpaTrackerV2"))
+
+sys.path.insert(0, str(root / "oneposeviagen" / "SAM2-in-video"))
+
+sys.path.insert(0, str(root / "oneposeviagen" / "fpose"))
+
+sys.path.insert(0, str(root / "oneposeviagen" / "Amodal3R"))
+
+sys.path.insert(0, str(root / "oneposeviagen" / "trellis"))
+
+sys.path.insert(0, str(root))
+
 from models.SpaTrackV2.models.vggt4track.models.vggt_moe import VGGT4Track
 from models.SpaTrackV2.models.vggt4track.utils.load_fn import preprocess_image
 from models.SpaTrackV2.models.predictor import Predictor
+
+# from stv2.models.SpaTrackV2.models.vggt4track.models.vggt_moe import VGGT4Track
+# from stv2.models.SpaTrackV2.models.vggt4track.utils.load_fn import preprocess_image
+# from stv2.models.SpaTrackV2.models.predictor import Predictor
+
+# from oneposeviagen.SpaTrackerV2.models.SpaTrackV2.models.vggt4track.models.vggt_moe import VGGT4Track
+# from oneposeviagen.SpaTrackerV2.models.SpaTrackV2.models.vggt4track.utils.load_fn import preprocess_image
+# from oneposeviagen.SpaTrackerV2.models.SpaTrackV2.models.predictor import Predictor
+
+#### modified import
 
 from sam2.build_sam import build_sam2_video_predictor
 from amodal3r.pipelines import Amodal3RImageTo3DPipeline
